@@ -1,0 +1,76 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.34902.97
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EntidadesCompartidas", "EntidadesCompartidas\EntidadesCompartidas.csproj", "{9528B0E3-8FC2-498F-88EB-B95190AFDB11}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Persistencia", "Persistencia\Persistencia.csproj", "{7C7187DF-8B38-40F5-80E4-B4CE662F0E85}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Logica", "Logica\Logica.csproj", "{7FAC8379-5820-40B3-92C6-2D9971D3D6C6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ModeloEF", "ModeloEF\ModeloEF.csproj", "{6B9BC419-E7D2-4202-9A4B-0E1A84FE5ED4}"
+EndProject
+Project("{E24C65DC-7377-472B-9ABA-BC803B73C61A}") = "SitioASP", "SitioASP\", "{DCF0C23E-C221-493A-B9AA-08382D9D0974}"
+	ProjectSection(WebsiteProperties) = preProject
+		TargetFrameworkMoniker = ".NETFramework,Version%3Dv4.5.2"
+		ProjectReferences = "{6b9bc419-e7d2-4202-9a4b-0e1a84fe5ed4}|ModeloEF.dll;"
+		Debug.AspNetCompiler.VirtualPath = "/localhost_62589"
+		Debug.AspNetCompiler.PhysicalPath = "SitioASP\"
+		Debug.AspNetCompiler.TargetPath = "PrecompiledWeb\localhost_62589\"
+		Debug.AspNetCompiler.Updateable = "true"
+		Debug.AspNetCompiler.ForceOverwrite = "true"
+		Debug.AspNetCompiler.FixedNames = "false"
+		Debug.AspNetCompiler.Debug = "True"
+		Release.AspNetCompiler.VirtualPath = "/localhost_62589"
+		Release.AspNetCompiler.PhysicalPath = "SitioASP\"
+		Release.AspNetCompiler.TargetPath = "PrecompiledWeb\localhost_62589\"
+		Release.AspNetCompiler.Updateable = "true"
+		Release.AspNetCompiler.ForceOverwrite = "true"
+		Release.AspNetCompiler.FixedNames = "false"
+		Release.AspNetCompiler.Debug = "False"
+		VWDPort = "62589"
+		SlnRelativePath = "SitioASP\"
+		DefaultWebSiteLanguage = "Visual C#"
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SitioMVC", "SitioMVC\SitioMVC.csproj", "{35890667-5234-41D7-A130-37DBDF7BF864}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{9528B0E3-8FC2-498F-88EB-B95190AFDB11}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9528B0E3-8FC2-498F-88EB-B95190AFDB11}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9528B0E3-8FC2-498F-88EB-B95190AFDB11}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9528B0E3-8FC2-498F-88EB-B95190AFDB11}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7C7187DF-8B38-40F5-80E4-B4CE662F0E85}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7C7187DF-8B38-40F5-80E4-B4CE662F0E85}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7C7187DF-8B38-40F5-80E4-B4CE662F0E85}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7C7187DF-8B38-40F5-80E4-B4CE662F0E85}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7FAC8379-5820-40B3-92C6-2D9971D3D6C6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7FAC8379-5820-40B3-92C6-2D9971D3D6C6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7FAC8379-5820-40B3-92C6-2D9971D3D6C6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7FAC8379-5820-40B3-92C6-2D9971D3D6C6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6B9BC419-E7D2-4202-9A4B-0E1A84FE5ED4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6B9BC419-E7D2-4202-9A4B-0E1A84FE5ED4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6B9BC419-E7D2-4202-9A4B-0E1A84FE5ED4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6B9BC419-E7D2-4202-9A4B-0E1A84FE5ED4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DCF0C23E-C221-493A-B9AA-08382D9D0974}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DCF0C23E-C221-493A-B9AA-08382D9D0974}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DCF0C23E-C221-493A-B9AA-08382D9D0974}.Release|Any CPU.ActiveCfg = Debug|Any CPU
+		{DCF0C23E-C221-493A-B9AA-08382D9D0974}.Release|Any CPU.Build.0 = Debug|Any CPU
+		{35890667-5234-41D7-A130-37DBDF7BF864}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{35890667-5234-41D7-A130-37DBDF7BF864}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{35890667-5234-41D7-A130-37DBDF7BF864}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{35890667-5234-41D7-A130-37DBDF7BF864}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {CF26ECAB-5D75-4F20-97F4-54C9CE29098D}
+	EndGlobalSection
+EndGlobal

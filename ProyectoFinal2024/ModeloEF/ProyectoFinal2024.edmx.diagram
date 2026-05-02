@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="ccef0bb18bba49cba78b0868311abcca" Name="Diagram1">
+        <EntityTypeShape EntityType="ProyectoFinal2024Model.Articulo" Width="1.5" PointX="3" PointY="8.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ProyectoFinal2024Model.Categoria" Width="1.5" PointX="0.75" PointY="8.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ProyectoFinal2024Model.Cliente" Width="1.5" PointX="0.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ProyectoFinal2024Model.Empleado" Width="1.5" PointX="5.75" PointY="7.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ProyectoFinal2024Model.Estado" Width="1.5" PointX="3" PointY="1.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ProyectoFinal2024Model.Linea" Width="1.5" PointX="5.25" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ProyectoFinal2024Model.Venta" Width="1.5" PointX="3" PointY="3.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ProyectoFinal2024Model.VentaEstado" Width="1.5" PointX="5.25" PointY="0.75" IsExpanded="true" />
+        <AssociationConnector Association="ProyectoFinal2024Model.FK__Articulo__codCat__4D94879B" ManuallyRouted="false" />
+        <AssociationConnector Association="ProyectoFinal2024Model.FK__Linea__codArt__5EBF139D" ManuallyRouted="false" />
+        <AssociationConnector Association="ProyectoFinal2024Model.FK__Venta__cedulaC__5441852A" ManuallyRouted="false" />
+        <AssociationConnector Association="ProyectoFinal2024Model.FK__VentaEsta__codig__59063A47" ManuallyRouted="false" />
+        <AssociationConnector Association="ProyectoFinal2024Model.FK__Linea__nroVenta__5DCAEF64" ManuallyRouted="false" />
+        <AssociationConnector Association="ProyectoFinal2024Model.FK__VentaEsta__nroVe__59FA5E80" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

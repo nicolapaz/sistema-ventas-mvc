@@ -1,0 +1,36 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@{
+    ViewBag.Title = "Iniciar sesión";
+}
+
+<h2>Ingresar al sitio:</h2>
+<br />
+<br />
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    <div class="form-horizontal">
+        <div class="row">
+            <div class="col-md-offset-1">
+                <label for="exampleFormControlInput1" class="form-label">Usuario:   </label>
+                @Html.TextBox("txtUsuario")
+            </div>
+            <br />
+            <div class="col-md-offset-1">
+                <label for="exampleFormControlInput1" class="form-label">Password:   </label>
+                @Html.Password("txtPass")
+            </div>
+        </div>
+        <br />
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Ingresar" class="btn btn-default" />
+                <br />
+                <label for="exampleFormControlInput1" class="form-label text-danger">@ViewBag.Mensaje</label>
+            </div>
+        </div>
+    </div>
+}

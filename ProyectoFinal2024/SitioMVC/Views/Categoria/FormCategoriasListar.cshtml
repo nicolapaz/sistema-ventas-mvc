@@ -1,0 +1,52 @@
+﻿@model IEnumerable<EntidadesCompartidas.Categoria>
+
+@{
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+
+<h2>Lista de Categorías</h2>
+<label for="exampleFormControlInput1" class="form-label text-danger">@ViewBag.Mensaje</label>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    <div class="form-actions no-color">
+        <div>
+            @Html.Label("Buscar Categoría: ")
+            @Html.TextBox("Filtro")
+            <input type="submit" value="Buscar" class="btn btn-default" />
+            @Html.ActionLink("Limpiar filtros", "FormCategoriasListar", "Categoria", new { area = "" }, new { @class = "btn btn-default" })
+        </div>
+    </div>
+}
+<p>
+    @Html.ActionLink("Crear nuevo", "FormCategoriaAlta", "Categoria", new { area = "" }, new { @class = "btn btn-primary" })
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.Codigo)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Nombre)
+        </th>
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Codigo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Nombre)
+            </td>
+            <td>
+                @Html.ActionLink("Modificar", "FormCategoriaModificar", new { item.Codigo }) |
+                @Html.ActionLink("Consultar", "FormCategoriaConsultar", new { item.Codigo }) |
+                @Html.ActionLink("Eliminar", "FormCategoriaEliminar", new { item.Codigo })
+            </td>
+        </tr>
+    }
+</table>

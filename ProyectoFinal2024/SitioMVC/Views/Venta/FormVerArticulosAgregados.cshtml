@@ -1,0 +1,47 @@
+﻿@model IEnumerable<EntidadesCompartidas.Linea>
+
+@{
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+<h2>Lista de Artículos agregados</h2>
+
+<div class="btn-group" role="group" aria-label="Basic mixed styles example">
+    @Html.ActionLink("Volver", "FormElegirArticulos", "Venta", new { area = "" }, new { @class = "btn btn-success" })
+    @Html.ActionLink("Finalizar Venta", "FormFinalizarVenta", "Venta", new { area = "" }, new { @class = "btn btn-primary" })
+    @Html.ActionLink("Limpiar lista de artículos agregados", "LimpiarLineas", "Venta", new { area = "" }, new { @class = "btn btn-warning" })
+</div>
+<br />
+<label for="exampleFormControlInput1" class="form-label text-danger">@ViewBag.Mensaje</label>
+<br />
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.UnArticulo.Nombre)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Cantidad)
+        </th>
+        <th>
+            @Html.Label("Subtotal")
+        </th>
+    </tr>
+    @{ int precioTotal = 0; }
+    @foreach (var item in Model)
+    {
+        int subtotal = item.Cantidad * item.UnArticulo.Precio;
+        precioTotal += subtotal;
+
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.UnArticulo.Nombre)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Cantidad)
+            </td>
+            <td>
+                @Html.Label(subtotal.ToString(), new { style = "font-weight: normal;" })
+            </td>
+        </tr>
+    }
+</table>
+@Html.Label("Precio total: " + precioTotal)

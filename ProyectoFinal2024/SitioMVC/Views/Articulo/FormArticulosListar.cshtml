@@ -1,0 +1,95 @@
+﻿@model IEnumerable<EntidadesCompartidas.Articulo>
+
+@{
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+
+<h2>Lista de Artículos</h2>
+<label for="exampleFormControlInput1" class="form-label text-danger">@ViewBag.Mensaje</label>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    <div class="form-actions no-color">
+        <div>
+            @Html.Label("Buscar Artículos: ")
+            @Html.TextBox("Filtro")
+            <input type="submit" value="Buscar" class="btn btn-default" />
+            @Html.ActionLink("Limpiar filtros", "FormArticulosListar", "Articulo", new { area = "" }, new { @class = "btn btn-default" })
+        </div>
+    </div>
+}
+<p>
+    @Html.ActionLink("Crear nuevo", "FormArticuloAlta", "Articulo", new { area = "" }, new { @class = "btn btn-primary" })
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.Codigo)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Nombre)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Precio)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.TipoPresentacion)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Tamaño)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.FechaVenc)
+        </th>
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Codigo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Nombre)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Precio)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TipoPresentacion)
+            </td>
+            <td>
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+                    if (item.TipoPresentacion.Trim() == "Unidad")
+                    {
+                        @Html.Label(item.Tamaño.ToString() + " unidad/es", new { style = "font-weight: normal;" })
+                    }
+                    else if (item.TipoPresentacion.Trim() == "Blíster")
+                    {
+                        @Html.Label(item.Tamaño.ToString() + " pastillas", new { style = "font-weight: normal;" })
+                    }
+                    else if (item.TipoPresentacion.Trim() == "Sobre")
+                    {
+                        @Html.Label(item.Tamaño.ToString() + " gramos", new { style = "font-weight: normal;" })
+                    }
+                    else if (item.TipoPresentacion.Trim() == "Frasco")
+                    {
+                        @Html.Label(item.Tamaño.ToString() + " ml", new { style = "font-weight: normal;" })
+                    }
+                }
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.FechaVenc)
+            </td>
+            <td>
+                @Html.ActionLink("Modificar", "FormArticuloModificar", new { item.Codigo }) |
+                @Html.ActionLink("Consultar", "FormArticuloConsultar", new { item.Codigo }) |
+                @Html.ActionLink("Eliminar", "FormArticuloEliminar", new { item.Codigo })
+            </td>
+        </tr>
+    }
+</table>

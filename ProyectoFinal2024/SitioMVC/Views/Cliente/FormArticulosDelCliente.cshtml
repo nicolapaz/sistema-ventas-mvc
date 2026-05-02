@@ -1,0 +1,40 @@
+﻿@model IEnumerable<EntidadesCompartidas.Articulo>
+
+@{
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+
+<h2>Lista de Articulos comprados</h2>
+<label for="exampleFormControlInput1" class="form-label text-danger">@ViewBag.Mensaje</label>
+<br />
+@Html.ActionLink("Volver", "FormListadoInteractivoCliente", "Cliente", new { area = "" }, new { @class = "btn btn-info" })
+<br />
+
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.Codigo)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Nombre)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Precio)
+        </th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Codigo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Nombre)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Precio)
+            </td>
+        </tr>
+    }
+</table>

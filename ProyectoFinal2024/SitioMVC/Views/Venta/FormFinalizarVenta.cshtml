@@ -1,0 +1,40 @@
+﻿@model EntidadesCompartidas.Venta
+
+@{
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+
+<h2>Finalizar Venta</h2>
+
+@Html.ActionLink("Volver", "FormElegirArticulos", "Venta", new { area = "" }, new { @class = "btn btn-primary" })
+<br />
+<label for="exampleFormControlInput1" class="form-label text-danger">@ViewBag.Mensaje</label>
+<br />
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        <hr />
+        <div class="form-group">
+            @Html.Label("Elegir Cliente", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownListFor(model => model.UnCliente.CI, (SelectList)(ViewBag.Clientes), new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.UnCliente.CI, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.Direccion, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Direccion, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Direccion, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Alta Venta" class="btn btn-default" />
+            </div>
+        </div>
+    </div>
+}

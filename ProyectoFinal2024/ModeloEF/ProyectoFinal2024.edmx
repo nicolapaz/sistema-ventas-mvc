@@ -1,0 +1,481 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="ProyectoFinal2024Model.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Articulo">
+          <Key>
+            <PropertyRef Name="codigoArt" />
+          </Key>
+          <Property Name="codigoArt" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="nombreArt" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="precio" Type="int" Nullable="false" />
+          <Property Name="tipoPresentacion" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="tamaño" Type="int" Nullable="false" />
+          <Property Name="fechaVenc" Type="datetime" Nullable="false" />
+          <Property Name="codCategoria" Type="varchar" MaxLength="6" Nullable="false" />
+          <Property Name="activoA" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Categoria">
+          <Key>
+            <PropertyRef Name="codigoCat" />
+          </Key>
+          <Property Name="codigoCat" Type="varchar" MaxLength="6" Nullable="false" />
+          <Property Name="nombreCat" Type="varchar" MaxLength="40" Nullable="false" />
+          <Property Name="activoC" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Cliente">
+          <Key>
+            <PropertyRef Name="CICliente" />
+          </Key>
+          <Property Name="CICliente" Type="int" Nullable="false" />
+          <Property Name="nomCliente" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="numTarjeta" Type="bigint" Nullable="false" />
+          <Property Name="telCliente" Type="varchar" MaxLength="9" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Empleado">
+          <Key>
+            <PropertyRef Name="usuarioEmp" />
+          </Key>
+          <Property Name="usuarioEmp" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="nombreEmp" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="contraEmp" Type="varchar" MaxLength="10" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Estado">
+          <Key>
+            <PropertyRef Name="codEstado" />
+          </Key>
+          <Property Name="codEstado" Type="int" Nullable="false" />
+          <Property Name="estado" Type="varchar" MaxLength="10" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Linea">
+          <Key>
+            <PropertyRef Name="nroVenta" />
+            <PropertyRef Name="codArt" />
+          </Key>
+          <Property Name="nroVenta" Type="int" Nullable="false" />
+          <Property Name="codArt" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="cant" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Venta">
+          <Key>
+            <PropertyRef Name="numVenta" />
+          </Key>
+          <Property Name="numVenta" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="fechaV" Type="datetime" Nullable="false" />
+          <Property Name="dirEnvio" Type="varchar" MaxLength="250" Nullable="false" />
+          <Property Name="precioTotal" Type="int" Nullable="false" />
+          <Property Name="cedulaC" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="VentaEstado">
+          <Key>
+            <PropertyRef Name="codigoE" />
+            <PropertyRef Name="nroVenta" />
+          </Key>
+          <Property Name="codigoE" Type="int" Nullable="false" />
+          <Property Name="nroVenta" Type="int" Nullable="false" />
+          <Property Name="fechaE" Type="datetime" Nullable="false" />
+        </EntityType>
+        <Association Name="FK__Articulo__codCat__4D94879B">
+          <End Role="Categoria" Type="Self.Categoria" Multiplicity="1" />
+          <End Role="Articulo" Type="Self.Articulo" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Categoria">
+              <PropertyRef Name="codigoCat" />
+            </Principal>
+            <Dependent Role="Articulo">
+              <PropertyRef Name="codCategoria" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Linea__codArt__5EBF139D">
+          <End Role="Articulo" Type="Self.Articulo" Multiplicity="1" />
+          <End Role="Linea" Type="Self.Linea" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Articulo">
+              <PropertyRef Name="codigoArt" />
+            </Principal>
+            <Dependent Role="Linea">
+              <PropertyRef Name="codArt" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Linea__nroVenta__5DCAEF64">
+          <End Role="Venta" Type="Self.Venta" Multiplicity="1" />
+          <End Role="Linea" Type="Self.Linea" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Venta">
+              <PropertyRef Name="numVenta" />
+            </Principal>
+            <Dependent Role="Linea">
+              <PropertyRef Name="nroVenta" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Venta__cedulaC__5441852A">
+          <End Role="Cliente" Type="Self.Cliente" Multiplicity="1" />
+          <End Role="Venta" Type="Self.Venta" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Cliente">
+              <PropertyRef Name="CICliente" />
+            </Principal>
+            <Dependent Role="Venta">
+              <PropertyRef Name="cedulaC" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__VentaEsta__codig__59063A47">
+          <End Role="Estado" Type="Self.Estado" Multiplicity="1" />
+          <End Role="VentaEstado" Type="Self.VentaEstado" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Estado">
+              <PropertyRef Name="codEstado" />
+            </Principal>
+            <Dependent Role="VentaEstado">
+              <PropertyRef Name="codigoE" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__VentaEsta__nroVe__59FA5E80">
+          <End Role="Venta" Type="Self.Venta" Multiplicity="1" />
+          <End Role="VentaEstado" Type="Self.VentaEstado" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Venta">
+              <PropertyRef Name="numVenta" />
+            </Principal>
+            <Dependent Role="VentaEstado">
+              <PropertyRef Name="nroVenta" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="ProyectoFinal2024ModelStoreContainer">
+          <EntitySet Name="Articulo" EntityType="Self.Articulo" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Categoria" EntityType="Self.Categoria" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Cliente" EntityType="Self.Cliente" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Empleado" EntityType="Self.Empleado" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Estado" EntityType="Self.Estado" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Linea" EntityType="Self.Linea" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Venta" EntityType="Self.Venta" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="VentaEstado" EntityType="Self.VentaEstado" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__Articulo__codCat__4D94879B" Association="Self.FK__Articulo__codCat__4D94879B">
+            <End Role="Categoria" EntitySet="Categoria" />
+            <End Role="Articulo" EntitySet="Articulo" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Linea__codArt__5EBF139D" Association="Self.FK__Linea__codArt__5EBF139D">
+            <End Role="Articulo" EntitySet="Articulo" />
+            <End Role="Linea" EntitySet="Linea" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Linea__nroVenta__5DCAEF64" Association="Self.FK__Linea__nroVenta__5DCAEF64">
+            <End Role="Venta" EntitySet="Venta" />
+            <End Role="Linea" EntitySet="Linea" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Venta__cedulaC__5441852A" Association="Self.FK__Venta__cedulaC__5441852A">
+            <End Role="Cliente" EntitySet="Cliente" />
+            <End Role="Venta" EntitySet="Venta" />
+          </AssociationSet>
+          <AssociationSet Name="FK__VentaEsta__codig__59063A47" Association="Self.FK__VentaEsta__codig__59063A47">
+            <End Role="Estado" EntitySet="Estado" />
+            <End Role="VentaEstado" EntitySet="VentaEstado" />
+          </AssociationSet>
+          <AssociationSet Name="FK__VentaEsta__nroVe__59FA5E80" Association="Self.FK__VentaEsta__nroVe__59FA5E80">
+            <End Role="Venta" EntitySet="Venta" />
+            <End Role="VentaEstado" EntitySet="VentaEstado" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="ProyectoFinal2024Model" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Articulo">
+          <Key>
+            <PropertyRef Name="codigoArt" />
+          </Key>
+          <Property Name="codigoArt" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="nombreArt" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="precio" Type="Int32" Nullable="false" />
+          <Property Name="tipoPresentacion" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="tamaño" Type="Int32" Nullable="false" />
+          <Property Name="fechaVenc" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="activoA" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="Categoria" Relationship="Self.FK__Articulo__codCat__4D94879B" FromRole="Articulo" ToRole="Categoria" />
+        </EntityType>
+        <EntityType Name="Categoria">
+          <Key>
+            <PropertyRef Name="codigoCat" />
+          </Key>
+          <Property Name="codigoCat" Type="String" MaxLength="6" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="nombreCat" Type="String" MaxLength="40" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="activoC" Type="Boolean" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Cliente">
+          <Key>
+            <PropertyRef Name="CICliente" />
+          </Key>
+          <Property Name="CICliente" Type="Int32" Nullable="false" />
+          <Property Name="nomCliente" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="numTarjeta" Type="Int64" Nullable="false" />
+          <Property Name="telCliente" Type="String" MaxLength="9" FixedLength="false" Unicode="false" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Empleado">
+          <Key>
+            <PropertyRef Name="usuarioEmp" />
+          </Key>
+          <Property Name="usuarioEmp" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="nombreEmp" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="contraEmp" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Estado">
+          <Key>
+            <PropertyRef Name="codEstado" />
+          </Key>
+          <Property Name="codEstado" Type="Int32" Nullable="false" />
+          <Property Name="estado1" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Linea">
+          <Key>
+            <PropertyRef Name="nroVenta" />
+            <PropertyRef Name="codArt" />
+          </Key>
+          <Property Name="nroVenta" Type="Int32" Nullable="false" />
+          <Property Name="codArt" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="cant" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Articulo" Relationship="Self.FK__Linea__codArt__5EBF139D" FromRole="Linea" ToRole="Articulo" />
+        </EntityType>
+        <EntityType Name="Venta">
+          <Key>
+            <PropertyRef Name="numVenta" />
+          </Key>
+          <Property Name="numVenta" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="fechaV" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="dirEnvio" Type="String" MaxLength="250" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="precioTotal" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Cliente" Relationship="Self.FK__Venta__cedulaC__5441852A" FromRole="Venta" ToRole="Cliente" />
+          <NavigationProperty Name="Linea" Relationship="Self.FK__Linea__nroVenta__5DCAEF64" FromRole="Venta" ToRole="Linea" />
+          <NavigationProperty Name="VentaEstado" Relationship="Self.FK__VentaEsta__nroVe__59FA5E80" FromRole="Venta" ToRole="VentaEstado" />
+        </EntityType>
+        <EntityType Name="VentaEstado">
+          <Key>
+            <PropertyRef Name="codigoE" />
+            <PropertyRef Name="nroVenta" />
+          </Key>
+          <Property Name="codigoE" Type="Int32" Nullable="false" />
+          <Property Name="nroVenta" Type="Int32" Nullable="false" />
+          <Property Name="fechaE" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="Estado" Relationship="Self.FK__VentaEsta__codig__59063A47" FromRole="VentaEstado" ToRole="Estado" />
+        </EntityType>
+        <Association Name="FK__Articulo__codCat__4D94879B">
+          <End Role="Categoria" Type="Self.Categoria" Multiplicity="1" />
+          <End Role="Articulo" Type="Self.Articulo" Multiplicity="*" />
+        </Association>
+        <Association Name="FK__Linea__codArt__5EBF139D">
+          <End Role="Articulo" Type="Self.Articulo" Multiplicity="1" />
+          <End Role="Linea" Type="Self.Linea" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Articulo">
+              <PropertyRef Name="codigoArt" />
+            </Principal>
+            <Dependent Role="Linea">
+              <PropertyRef Name="codArt" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Venta__cedulaC__5441852A">
+          <End Role="Cliente" Type="Self.Cliente" Multiplicity="1" />
+          <End Role="Venta" Type="Self.Venta" Multiplicity="*" />
+        </Association>
+        <Association Name="FK__VentaEsta__codig__59063A47">
+          <End Role="Estado" Type="Self.Estado" Multiplicity="1" />
+          <End Role="VentaEstado" Type="Self.VentaEstado" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Estado">
+              <PropertyRef Name="codEstado" />
+            </Principal>
+            <Dependent Role="VentaEstado">
+              <PropertyRef Name="codigoE" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Linea__nroVenta__5DCAEF64">
+          <End Role="Venta" Type="Self.Venta" Multiplicity="1" />
+          <End Role="Linea" Type="Self.Linea" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Venta">
+              <PropertyRef Name="numVenta" />
+            </Principal>
+            <Dependent Role="Linea">
+              <PropertyRef Name="nroVenta" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__VentaEsta__nroVe__59FA5E80">
+          <End Role="Venta" Type="Self.Venta" Multiplicity="1" />
+          <End Role="VentaEstado" Type="Self.VentaEstado" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Venta">
+              <PropertyRef Name="numVenta" />
+            </Principal>
+            <Dependent Role="VentaEstado">
+              <PropertyRef Name="nroVenta" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="ProyectoFinal2024Entities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Articulo" EntityType="Self.Articulo" />
+          <EntitySet Name="Categoria" EntityType="Self.Categoria" />
+          <EntitySet Name="Cliente" EntityType="Self.Cliente" />
+          <EntitySet Name="Empleado" EntityType="Self.Empleado" />
+          <EntitySet Name="Estado" EntityType="Self.Estado" />
+          <EntitySet Name="Linea" EntityType="Self.Linea" />
+          <EntitySet Name="Venta" EntityType="Self.Venta" />
+          <EntitySet Name="VentaEstado" EntityType="Self.VentaEstado" />
+          <AssociationSet Name="FK__Articulo__codCat__4D94879B" Association="Self.FK__Articulo__codCat__4D94879B">
+            <End Role="Categoria" EntitySet="Categoria" />
+            <End Role="Articulo" EntitySet="Articulo" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Linea__codArt__5EBF139D" Association="Self.FK__Linea__codArt__5EBF139D">
+            <End Role="Articulo" EntitySet="Articulo" />
+            <End Role="Linea" EntitySet="Linea" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Venta__cedulaC__5441852A" Association="Self.FK__Venta__cedulaC__5441852A">
+            <End Role="Cliente" EntitySet="Cliente" />
+            <End Role="Venta" EntitySet="Venta" />
+          </AssociationSet>
+          <AssociationSet Name="FK__VentaEsta__codig__59063A47" Association="Self.FK__VentaEsta__codig__59063A47">
+            <End Role="Estado" EntitySet="Estado" />
+            <End Role="VentaEstado" EntitySet="VentaEstado" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Linea__nroVenta__5DCAEF64" Association="Self.FK__Linea__nroVenta__5DCAEF64">
+            <End Role="Venta" EntitySet="Venta" />
+            <End Role="Linea" EntitySet="Linea" />
+          </AssociationSet>
+          <AssociationSet Name="FK__VentaEsta__nroVe__59FA5E80" Association="Self.FK__VentaEsta__nroVe__59FA5E80">
+            <End Role="Venta" EntitySet="Venta" />
+            <End Role="VentaEstado" EntitySet="VentaEstado" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="ProyectoFinal2024ModelStoreContainer" CdmEntityContainer="ProyectoFinal2024Entities">
+          <EntitySetMapping Name="Articulo">
+            <EntityTypeMapping TypeName="ProyectoFinal2024Model.Articulo">
+              <MappingFragment StoreEntitySet="Articulo">
+                <ScalarProperty Name="codigoArt" ColumnName="codigoArt" />
+                <ScalarProperty Name="nombreArt" ColumnName="nombreArt" />
+                <ScalarProperty Name="precio" ColumnName="precio" />
+                <ScalarProperty Name="tipoPresentacion" ColumnName="tipoPresentacion" />
+                <ScalarProperty Name="tamaño" ColumnName="tamaño" />
+                <ScalarProperty Name="fechaVenc" ColumnName="fechaVenc" />
+                <ScalarProperty Name="activoA" ColumnName="activoA" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Categoria">
+            <EntityTypeMapping TypeName="ProyectoFinal2024Model.Categoria">
+              <MappingFragment StoreEntitySet="Categoria">
+                <ScalarProperty Name="codigoCat" ColumnName="codigoCat" />
+                <ScalarProperty Name="nombreCat" ColumnName="nombreCat" />
+                <ScalarProperty Name="activoC" ColumnName="activoC" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Cliente">
+            <EntityTypeMapping TypeName="ProyectoFinal2024Model.Cliente">
+              <MappingFragment StoreEntitySet="Cliente">
+                <ScalarProperty Name="CICliente" ColumnName="CICliente" />
+                <ScalarProperty Name="nomCliente" ColumnName="nomCliente" />
+                <ScalarProperty Name="numTarjeta" ColumnName="numTarjeta" />
+                <ScalarProperty Name="telCliente" ColumnName="telCliente" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Empleado">
+            <EntityTypeMapping TypeName="ProyectoFinal2024Model.Empleado">
+              <MappingFragment StoreEntitySet="Empleado">
+                <ScalarProperty Name="usuarioEmp" ColumnName="usuarioEmp" />
+                <ScalarProperty Name="nombreEmp" ColumnName="nombreEmp" />
+                <ScalarProperty Name="contraEmp" ColumnName="contraEmp" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Estado">
+            <EntityTypeMapping TypeName="ProyectoFinal2024Model.Estado">
+              <MappingFragment StoreEntitySet="Estado">
+                <ScalarProperty Name="codEstado" ColumnName="codEstado" />
+                <ScalarProperty Name="estado1" ColumnName="estado" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Linea">
+            <EntityTypeMapping TypeName="ProyectoFinal2024Model.Linea">
+              <MappingFragment StoreEntitySet="Linea">
+                <ScalarProperty Name="nroVenta" ColumnName="nroVenta" />
+                <ScalarProperty Name="codArt" ColumnName="codArt" />
+                <ScalarProperty Name="cant" ColumnName="cant" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Venta">
+            <EntityTypeMapping TypeName="ProyectoFinal2024Model.Venta">
+              <MappingFragment StoreEntitySet="Venta">
+                <ScalarProperty Name="numVenta" ColumnName="numVenta" />
+                <ScalarProperty Name="fechaV" ColumnName="fechaV" />
+                <ScalarProperty Name="dirEnvio" ColumnName="dirEnvio" />
+                <ScalarProperty Name="precioTotal" ColumnName="precioTotal" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="VentaEstado">
+            <EntityTypeMapping TypeName="ProyectoFinal2024Model.VentaEstado">
+              <MappingFragment StoreEntitySet="VentaEstado">
+                <ScalarProperty Name="codigoE" ColumnName="codigoE" />
+                <ScalarProperty Name="nroVenta" ColumnName="nroVenta" />
+                <ScalarProperty Name="fechaE" ColumnName="fechaE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <AssociationSetMapping Name="FK__Articulo__codCat__4D94879B" TypeName="ProyectoFinal2024Model.FK__Articulo__codCat__4D94879B" StoreEntitySet="Articulo">
+            <EndProperty Name="Categoria">
+              <ScalarProperty Name="codigoCat" ColumnName="codCategoria" />
+            </EndProperty>
+            <EndProperty Name="Articulo">
+              <ScalarProperty Name="codigoArt" ColumnName="codigoArt" />
+            </EndProperty>
+          </AssociationSetMapping>
+          <AssociationSetMapping Name="FK__Venta__cedulaC__5441852A" TypeName="ProyectoFinal2024Model.FK__Venta__cedulaC__5441852A" StoreEntitySet="Venta">
+            <EndProperty Name="Cliente">
+              <ScalarProperty Name="CICliente" ColumnName="cedulaC" />
+            </EndProperty>
+            <EndProperty Name="Venta">
+              <ScalarProperty Name="numVenta" ColumnName="numVenta" />
+            </EndProperty>
+          </AssociationSetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="false" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Ninguno" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

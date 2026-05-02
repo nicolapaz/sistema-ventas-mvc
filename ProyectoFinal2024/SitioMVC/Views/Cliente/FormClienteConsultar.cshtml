@@ -1,0 +1,48 @@
+﻿@model EntidadesCompartidas.Cliente
+
+@{
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+
+<h2>Consultar Cliente</h2>
+<label for="exampleFormControlInput1" class="form-label text-danger">@ViewBag.Mensaje</label>
+<br />
+@Html.ActionLink("Volver", "FormClientesListar", "Cliente", new { area = "" }, new { @class = "btn btn-info" })
+<br />
+<div>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.CI)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.CI)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Nombre)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Nombre)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.NumTC)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.NumTC)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Tel)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Tel)
+        </dd>
+
+    </dl>
+</div>

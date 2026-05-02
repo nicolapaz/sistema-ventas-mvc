@@ -1,0 +1,65 @@
+﻿@model IEnumerable<EntidadesCompartidas.Cliente>
+
+@{
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+
+<h2>Lista de Clientes</h2>
+
+<label for="exampleFormControlInput1" class="form-label text-danger">@ViewBag.Mensaje</label>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    <div class="form-actions no-color">
+        <div>
+            @Html.Label("Buscar Cliente: ")
+            @Html.TextBox("Filtro")
+            <input type="submit" value="Buscar" class="btn btn-default" />
+            @Html.ActionLink("Limpiar filtros", "FormClientesListar", "Cliente", new { area = "" }, new { @class = "btn btn-default" })
+        </div>
+    </div>
+}
+<p>
+    @Html.ActionLink("Crear nuevo", "FormClienteAlta", "Cliente", new { area = "" }, new { @class = "btn btn-primary" })
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.CI)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Nombre)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.NumTC)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Tel)
+        </th>
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.CI)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Nombre)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NumTC)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Tel)
+            </td>
+            <td>
+                @Html.ActionLink("Modificar", "FormClienteModificar", new { item.CI }) |
+                @Html.ActionLink("Consultar", "FormClienteConsultar", new { item.CI })
+            </td>
+        </tr>
+    }
+
+</table>

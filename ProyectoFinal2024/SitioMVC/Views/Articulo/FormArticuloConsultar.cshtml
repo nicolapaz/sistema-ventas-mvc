@@ -1,0 +1,80 @@
+﻿@model EntidadesCompartidas.Articulo
+
+@{
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+
+<h2>Consultar Artículo</h2>
+<label for="exampleFormControlInput1" class="form-label text-danger">@ViewBag.Mensaje</label>
+<br />
+@Html.ActionLink("Volver", "FormArticulosListar", "Articulo", new { area = "" }, new { @class = "btn btn-info" })
+<br />
+<div>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.Codigo)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Codigo)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Nombre)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Nombre)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Precio)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Precio)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.TipoPresentacion)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.TipoPresentacion)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Tamaño)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Tamaño)
+            @if (Model.TipoPresentacion == "Unidad")
+            {
+                @Html.Label(" unidad/es", new { style = "font-weight: normal;" })
+            }
+            @if (Model.TipoPresentacion == "Blíster")
+            {
+                @Html.Label(" pastillas", new { style = "font-weight: normal;" })
+            }
+            @if (Model.TipoPresentacion == "Sobre")
+            {
+                @Html.Label(" gramos", new { style = "font-weight: normal;" })
+            }
+            @if (Model.TipoPresentacion == "Frasco")
+            {
+                @Html.Label(" ml", new { style = "font-weight: normal;" })
+            }
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.FechaVenc)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.FechaVenc)
+        </dd>
+
+    </dl>
+</div>

@@ -1,0 +1,70 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{7C7187DF-8B38-40F5-80E4-B4CE662F0E85}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Persistencia</RootNamespace>
+    <AssemblyName>Persistencia</AssemblyName>
+    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="ClasesDeTrabajo\PersistenciaArticulo.cs" />
+    <Compile Include="ClasesDeTrabajo\PersistenciaCategoria.cs" />
+    <Compile Include="ClasesDeTrabajo\PersistenciaCliente.cs" />
+    <Compile Include="ClasesDeTrabajo\PersistenciaEmpleado.cs" />
+    <Compile Include="ClasesDeTrabajo\PersistenciaEstado.cs" />
+    <Compile Include="ClasesDeTrabajo\PersistenciaLinea.cs" />
+    <Compile Include="ClasesDeTrabajo\PersistenciaVenta.cs" />
+    <Compile Include="ClasesDeTrabajo\PersistenciaVentaEstado.cs" />
+    <Compile Include="Conexion.cs" />
+    <Compile Include="FabricaPersistencia.cs" />
+    <Compile Include="Interfaces\IPersistenciaArticulo.cs" />
+    <Compile Include="Interfaces\IPersistenciaCategoria.cs" />
+    <Compile Include="Interfaces\IPersistenciaCliente.cs" />
+    <Compile Include="Interfaces\IPersistenciaEmpleado.cs" />
+    <Compile Include="Interfaces\IPersistenciaEstado.cs" />
+    <Compile Include="Interfaces\IPersistenciaVenta.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\EntidadesCompartidas\EntidadesCompartidas.csproj">
+      <Project>{9528b0e3-8fc2-498f-88eb-b95190afdb11}</Project>
+      <Name>EntidadesCompartidas</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

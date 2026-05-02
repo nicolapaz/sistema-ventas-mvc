@@ -1,0 +1,36 @@
+﻿@model IEnumerable<EntidadesCompartidas.Venta>
+
+@{
+    ViewBag.Title = "FormVentasDelArticulo";
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+
+<h2>Ventas del Artículo</h2>
+<br />
+@Html.ActionLink("Volver", "FormListadoInteractivoArticulo", "Articulo", new { area = "" }, new { @class = "btn btn-info" })
+<br />
+<label for="exampleFormControlInput1" class="form-label text-danger">@ViewBag.Mensaje</label>
+<br />
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.Numero)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Fecha)
+        </th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Numero)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Fecha)
+            </td>
+        </tr>
+    }
+
+</table>

@@ -1,0 +1,70 @@
+﻿@model IEnumerable<EntidadesCompartidas.Articulo>
+
+@{
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+
+<h2>Listado Interactivo de Artículos</h2>
+<br />
+<label for="exampleFormControlInput1" class="form-label text-danger">@ViewBag.Mensaje</label>
+<br />
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    <div class="form-actions no-color">
+        <table>
+            <tr>
+                <td>@Html.Label("Filtrar por nombre: ")</td>
+                <td>@Html.TextBox("Nombre", null, new { @class = "form-control" })</td>
+                <td></td>
+                <td>@Html.DropDownList("Categoria", (SelectList)ViewBag.ListaCategorias, "Seleccionar Categoría", new { @class = "form-control" })</td>
+                <td><input type="submit" value="Filtrar" class="btn btn-info" /></td>
+                <td>@Html.ActionLink("Limpiar filtros", "FormListadoInteractivoArticulo", "Articulo", new { area = "" }, new { @class = "btn btn-default" })</td>
+            </tr>
+        </table>
+    </div>
+}
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.Codigo)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Nombre)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Precio)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.FechaVenc)
+        </th>
+        <th></th>
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Codigo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Nombre)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Precio)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.FechaVenc)
+            </td>
+            <td>
+                @Html.ActionLink("Ver ventas", "FormVentasDelArticulo", new { item.Codigo }, new { @class = "btn btn-primary" })
+            </td>
+            <td>
+                @Html.ActionLink("Ver datos", "FormDatosArticulo", new { item.Codigo }, new { @class = "btn btn-primary" })
+            </td>
+        </tr>
+    }
+
+</table>

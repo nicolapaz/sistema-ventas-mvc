@@ -1,0 +1,9 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+
+<h2>No se pudo generar la Venta - Vuelva a intentarlo</h2>
+
+@ViewBag.Mensaje
+
+@Html.ActionLink("Volver", "FormFinalizarVenta", "Venta", new { area = "" }, new { @class = "btn btn-default" })

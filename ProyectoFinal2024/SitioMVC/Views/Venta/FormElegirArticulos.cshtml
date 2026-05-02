@@ -1,0 +1,73 @@
+﻿@model IEnumerable<EntidadesCompartidas.Articulo>
+
+@{
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+
+<h2>Venta de Artículos</h2>
+<div class="btn-group" role="group" aria-label="Basic mixed styles example">
+    @Html.ActionLink("Ver artículos agregados", "FormVerArticulosAgregados", "Venta", new { area = "" }, new { @class = "btn btn-success" })
+    @Html.ActionLink("Finalizar Venta", "FormFinalizarVenta", "Venta", new { area = "" }, new { @class = "btn btn-primary" })
+    @Html.ActionLink("Limpiar lista de artículos agregados", "LimpiarLineas", "Venta", new { area = "" }, new { @class = "btn btn-warning" })
+</div>
+<br />
+<label for="exampleFormControlInput1" class="form-label text-danger">@ViewBag.Mensaje</label>
+<br />
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    <div class="form-actions no-color">
+        <div>
+            @Html.Label("Buscar Artículos: ")
+            @Html.TextBox("Filtro")
+            <input type="submit" value="Buscar" class="btn btn-default" />
+            @Html.ActionLink("Limpiar filtros", "FormElegirArticulos", "Venta", new { area = "" }, new { @class = "btn btn-default" })
+        </div>
+    </div>
+}
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.Codigo)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Nombre)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Precio)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.FechaVenc)
+        </th>
+        <th></th>
+    </tr>
+
+    @foreach (EntidadesCompartidas.Articulo item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Codigo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Nombre)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Precio)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.FechaVenc)
+            </td>
+            <td>
+                @using (Html.BeginForm("AgregarLinea", "Venta", FormMethod.Get))
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.Hidden("Codigo", item.Codigo)
+                    @Html.TextBox("Cant", "1", new { type = "number", min = "1", max = "100" })
+
+                    <input type="submit" value="Agregar a la Venta" class="btn btn-default" />
+                }
+            </td>
+
+        </tr>
+    }
+</table>

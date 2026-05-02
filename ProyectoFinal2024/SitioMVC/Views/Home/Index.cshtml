@@ -1,0 +1,12 @@
+﻿
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="jumbotron">
+    <h1>¡Bienvenido al sistema!</h1>
+    <br />
+    <p>Primero debe autenticarse para poder ingresar..</p>
+    <br />
+    @Html.ActionLink("Iniciar sesión >>", "FormLogueo", "Empleado", new { area = "" }, new { @class = "btn btn-info" })
+</div>
